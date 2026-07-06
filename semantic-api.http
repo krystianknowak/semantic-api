@@ -1,0 +1,6 @@
+@semantic_api_HostAddress = http://localhost:5099
+
+GET {{semantic_api_HostAddress}}/lexical/
+Accept: application/json
+
+###

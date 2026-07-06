@@ -1,0 +1,18 @@
+# User-secrets and local configurations
+.env
+
+# .NET / ASP.NET Core build output and caches
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE files
+.vs/
+.idea/
+*.suo
+*.sln.docstates
+
+# macOS files
+.DS_Store
