@@ -30,3 +30,14 @@ Content-Type: application/json
   "description": "High performance laptop for "
 }
 
+
+### Create a new product
+POST {{semantic_api_HostAddress}}/product
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard",
+  "description": "RGB mechanical keyboard with red switches",
+  "category": 0
+}
+

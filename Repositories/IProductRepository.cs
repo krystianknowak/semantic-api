@@ -8,4 +8,5 @@ namespace semantic_api.Repositories;
 public interface IProductRepository
 {
     Task<IEnumerable<Product>> SearchAsync(ProductSearchRequest request);
+    Task<Product> AddAsync(Product product);
 }

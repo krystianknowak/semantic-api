@@ -43,4 +43,11 @@ public class ProductRepository : IProductRepository
 
         return await query.ToListAsync();
     }
+
+    public async Task<Product> AddAsync(Product product)
+    {
+        _context.Products.Add(product);
+        await _context.SaveChangesAsync();
+        return product;
+    }
 }

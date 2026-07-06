@@ -22,4 +22,23 @@ public class ProductController : ControllerBase
         var results = await _productRepository.SearchAsync(request);
         return Ok(results);
     }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateProductRequest request)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var product = new Product
+        {
+            Name = request.Name,
+            Description = request.Description,
+            Category = request.Category
+        };
+
+        var createdProduct = await _productRepository.AddAsync(product);
+        return CreatedAtAction(nameof(LexicalSearch), new { id = createdProduct.Id }, createdProduct);
+    }
 }
