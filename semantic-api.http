@@ -1,6 +1,32 @@
 @semantic_api_HostAddress = http://localhost:5099
 
-GET {{semantic_api_HostAddress}}/lexical/
-Accept: application/json
+### Search all products
+POST {{semantic_api_HostAddress}}/product/lexical
+Content-Type: application/json
 
-###
+{}
+
+### Search products by name
+POST {{semantic_api_HostAddress}}/product/lexical
+Content-Type: application/json
+
+{
+  "name": "Laptop"
+}
+
+### Search products by category (IT = 0, sport = 1, SelfGrowth = 2)
+POST {{semantic_api_HostAddress}}/product/lexical
+Content-Type: application/json
+
+{
+  "category": 1
+}
+
+### Search products by description
+POST {{semantic_api_HostAddress}}/product/lexical
+Content-Type: application/json
+
+{
+  "description": "High performance laptop for "
+}
+

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using semantic_api.Configuration;
 using semantic_api.Data;
+using semantic_api.Repositories;
 
 // Load .env file if it exists
 DotEnv.Load();
@@ -17,6 +18,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Add services to the container.
 builder.Services.AddControllers();
+builder.Services.AddScoped<IDatabaseSeeder, DatabaseSeeder>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -27,10 +31,12 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
-    // Automatically apply migrations on startup in development mode
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     dbContext.Database.Migrate();
+
+    var seeder = scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
+    seeder.Seed();
 }
 
 app.UseHttpsRedirection();
