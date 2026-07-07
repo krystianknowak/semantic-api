@@ -44,6 +44,18 @@ public class ProductRepository : IProductRepository
         return await query.ToListAsync();
     }
 
+    public async Task<IEnumerable<Product>> FullTextSearchAsync(ProductFullTextSearchRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.SearchTerm))
+        {
+            return await _context.Products.ToListAsync();
+        }
+
+        return await _context.Products
+            .Where(p => p.SearchVector != null && p.SearchVector.Matches(EF.Functions.WebSearchToTsQuery("english", request.SearchTerm)))
+            .ToListAsync();
+    }
+
     public async Task<Product> AddAsync(Product product)
     {
         _context.Products.Add(product);

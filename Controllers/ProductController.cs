@@ -23,6 +23,18 @@ public class ProductController : ControllerBase
         return Ok(results);
     }
 
+    [HttpPost("full-text-search")]
+    public async Task<IActionResult> FullTextSearch([FromBody] ProductFullTextSearchRequest request)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var results = await _productRepository.FullTextSearchAsync(request);
+        return Ok(results);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateProductRequest request)
     {

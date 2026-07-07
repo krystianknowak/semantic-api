@@ -41,3 +41,90 @@ Content-Type: application/json
   "category": 0
 }
 
+
+### Full text search with empty search term (should return all products)
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{}
+
+### Full text search by search term "laptop"
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "laptop"
+}
+
+### Full text search by multi-word query (e.g. "mechanical keyboard")
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "mechanical keyboard"
+}
+
+### 1. Stemming / Lemmatization (Odmiana wyrazów)
+### Searching for "games" will match "Gaming Laptop" (stems to "game")
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "games"
+}
+
+### 2. Stemming / Lemmatization (Odmiana wyrazów)
+### Searching for "mind" will match "Mindfulness Guide" (stems to "mind")
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "mind"
+}
+
+### 3. Logical OR search using web search syntax
+### Searching for "laptop or keyboard" will match both "Gaming Laptop" and "Mechanical Keyboard"
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "laptop or keyboard"
+}
+
+### 4. Negation (Exclusion) using "-" prefix
+### Searching for "keyboard -blue" will match "Mechanical Keyboard" (since it has red switches, not blue)
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "keyboard -blue"
+}
+
+### 5. Negation (Exclusion) using "-" prefix
+### Searching for "keyboard -red" will match nothing (since the only keyboard has red switches)
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "keyboard -red"
+}
+
+### 6. Exact phrase search using double quotes
+### Searching for "\"red switches\"" will match "Mechanical Keyboard"
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "\"red switches\""
+}
+
+### 7. Exact phrase search (wrong order)
+### Searching for "\"switches red\"" will match nothing because the order of words is different
+POST {{semantic_api_HostAddress}}/product/full-text-search
+Content-Type: application/json
+
+{
+  "searchTerm": "\"switches red\""
+}
+
+
