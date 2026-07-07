@@ -14,5 +14,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             p => new { p.Name, Description = p.Description! })
         .HasIndex(p => p.SearchVector)
         .HasMethod("GIN");
+
+        builder.Property(p => p.Embedding)
+            .HasColumnType("vector(2048)");
     }
 }

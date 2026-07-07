@@ -127,4 +127,41 @@ Content-Type: application/json
   "searchTerm": "\"switches red\""
 }
 
+### Semantic Search by query "portable computer" (should match "Gaming Laptop" based on meaning)
+POST {{semantic_api_HostAddress}}/product/semantic-search
+Content-Type: application/json
 
+{
+  "searchTerm": "portable computer",
+  "limit": 3
+}
+
+### Semantic Search by query "soccer ball" (should match "Football")
+POST {{semantic_api_HostAddress}}/product/semantic-search
+Content-Type: application/json
+
+{
+  "searchTerm": "soccer ball",
+  "limit": 3
+}
+
+### Semantic Search by query "mental health and meditation" (should match "Mindfulness Guide")
+POST {{semantic_api_HostAddress}}/product/semantic-search
+Content-Type: application/json
+
+{
+  "searchTerm": "mental health and meditation",
+  "limit": 3
+}
+
+### Semantic Search by query "klawiatura" (should match "Mechanical Keyboard")
+POST {{semantic_api_HostAddress}}/product/semantic-search
+Content-Type: application/json
+
+{
+  "searchTerm": "pilatess",
+  "limit": 1
+}
+
+### Backfill embeddings for existing products (run this after starting Ollama)
+POST {{semantic_api_HostAddress}}/product/backfill-embeddings

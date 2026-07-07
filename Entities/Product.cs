@@ -10,4 +10,5 @@ public class Product
     public string? Description { get; set; }
     public ProductCategory Category { get; set; }
     public NpgsqlTsVector? SearchVector { get; set; }
+    public Pgvector.Vector? Embedding { get; set; }
 }

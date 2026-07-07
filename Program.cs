@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using semantic_api.Configuration;
 using semantic_api.Data;
 using semantic_api.Repositories;
+using semantic_api.Services;
 
 // Load .env file if it exists
 DotEnv.Load();
@@ -13,13 +14,19 @@ var dbSettings = DatabaseSettings.LoadFromEnvironment();
 builder.Services.AddSingleton(dbSettings);
 
 // Add DbContext
+// Add DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(dbSettings.ConnectionString));
+    options.UseNpgsql(dbSettings.ConnectionString, o => o.UseVector()));
+
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddScoped<IDatabaseSeeder, DatabaseSeeder>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddHttpClient<IOllamaEmbeddingService, OllamaEmbeddingService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:11434/");
+});
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

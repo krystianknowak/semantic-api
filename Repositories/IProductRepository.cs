@@ -7,7 +7,9 @@ namespace semantic_api.Repositories;
 
 public interface IProductRepository
 {
-    Task<IEnumerable<Product>> SearchAsync(ProductSearchRequest request);
-    Task<IEnumerable<Product>> FullTextSearchAsync(ProductFullTextSearchRequest request);
-    Task<Product> AddAsync(Product product);
+    Task<IEnumerable<ProductResponse>> SearchAsync(ProductSearchRequest request);
+    Task<IEnumerable<ProductResponse>> FullTextSearchAsync(ProductFullTextSearchRequest request);
+    Task<IEnumerable<ProductResponse>> SemanticSearchAsync(string searchTerm, int limit);
+    Task<int> BackfillEmbeddingsAsync();
+    Task<ProductResponse> AddAsync(Product product);
 }

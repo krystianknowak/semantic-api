@@ -35,6 +35,25 @@ public class ProductController : ControllerBase
         return Ok(results);
     }
 
+    [HttpPost("semantic-search")]
+    public async Task<IActionResult> SemanticSearch([FromBody] ProductSemanticSearchRequest request)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var results = await _productRepository.SemanticSearchAsync(request.SearchTerm, request.Limit);
+        return Ok(results);
+    }
+
+    [HttpPost("backfill-embeddings")]
+    public async Task<IActionResult> BackfillEmbeddings()
+    {
+        var updatedCount = await _productRepository.BackfillEmbeddingsAsync();
+        return Ok(new { Message = $"Successfully backfilled embeddings for {updatedCount} products." });
+    }
+
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateProductRequest request)
     {
