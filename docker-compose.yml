@@ -25,8 +25,6 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin_dev_password_123}
-      # Set to 'False' to run in single-user desktop mode (simpler local dev, bypasses login panel)
-      # Set to 'True' if you want a full multi-user authentication page
       PGADMIN_CONFIG_SERVER_MODE: 'False'
     ports:
       - "${PGADMIN_PORT:-5050}:80"
